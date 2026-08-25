@@ -88,17 +88,201 @@
             background: #ffb703;
             color: black;
         }
+        /* 軍隊マーカーの見た目設定 */
+        .custom-army-icon {
+            background: transparent;
+            border: none;
+        }
+
+        .army-marker {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 2px solid #ffffff;
+            box-shadow: 0 0 4px rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .army-marker:hover {
+            transform: scale(1.2);
+        }
+
+        .army-symbol {
+            font-size: 14px;
+            line-height: 1;
+        }
+        .side-panel {
+            position: fixed;
+            top: 20px;
+            right: -350px;
+            width: 320px;
+            height: calc(100% - 40px);
+            background-color: rgba(20, 24, 28, 0.95);
+    color: #e0e0e0;
+    border: 2px solid #444;
+    border-radius: 8px;
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.7);
+    z-index: 2000;
+    transition: right 0.3s ease; /* さっと出てくるアニメーション */
+    font-family: sans-serif;
+}
+
+/* パネルが開いた時のクラス */
+.side-panel.open {
+    right: 20px;
+}
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    background: #111417;
+    border-bottom: 2px solid #333;
+}
+
+.flag-placeholder {
+    width: 50px;
+    height: 32px;
+    background: #333;
+    border: 1px solid #666;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    margin-right: 10px;
+}
+
+.header-text h3 {
+    margin: 0;
+    font-size: 16px;
+    color: #fff;
+}
+
+.relation-badge {
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    background: #555;
+}
+
+.close-btn {
+    margin-left: auto;
+    background: none;
+    border: none;
+    color: #aaa;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.panel-body {
+    padding: 15px;
+}
+
+.info-group {
+    margin-bottom: 15px;
+}
+
+.info-group label {
+    font-size: 11px;
+    color: #888;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.hp-bar-container {
+    width: 100%;
+    height: 12px;
+    background: #333;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.hp-bar-fill {
+    height: 100%;
+    background: #28a745;
+    transition: width 0.2s;
+}
+
+.hp-text {
+    font-size: 12px;
+    text-align: right;
+    margin: 2px 0 0 0;
+}
+
+.rebuild-buttons button {
+    width: 100%;
+    margin-bottom: 6px;
+    padding: 8px;
+    background: #2a313a;
+    color: #fff;
+    border: 1px solid #444;
+    border-radius: 4px;
+    cursor: pointer;
+    text-align: left;
+}
+
+.rebuild-buttons button:hover {
+    background: #3a4450;
+}
+.army-card {
+    background: rgba(20, 24, 28, 0.9);
+    border: 1px solid #444;
+    border-left: 4px solid #b40000;
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 4px;
+    width: 200px;
+    font-size: 12px;
+    box-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+    pointer-events: auto;
+}
+
+.army-card-title {
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+}
+
+.army-progress-bar {
+    width: 100%;
+    height: 6px;
+    background: #333;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 4px;
+}
+
+.army-progress-fill {
+    height: 100%;
+    background: #007bff;
+    width: 0%;
+    transition: width 0.05s linear;
+}
+        
     </style>
 </head>
 
 <body>
-    
-<div id="actionMenu">
-    <button onclick="buildSelectedCity()">都市建設</button>
-    <button onclick="showSelectedInfo()">国家情報</button>
-    <button>・・・</button>
-</div>
 
+    <!-- 画面上部に浮かぶ攻撃選択中の案内バー -->
+    <div id="attackNoticeBar" style="display:none; position:fixed; top:20px; left:50%; transform:translateX(-50%); z-index:3000; background:rgba(180, 0, 0, 0.9); color:white; padding:12px 24px; border-radius:30px; font-weight:bold; box-shadow:0 4px 15px rgba(0,0,0,0.5);">
+        ⚔️ 攻撃に使用する軍都市（ military base ）を選択してください
+        <button onclick="cancelAttackSelection()" style="background:#444; color:white; border:1px solid #aaa; padding:5px 12px; border-radius:15px; cursor:pointer; font-weight:bold;">❌ キャンセル</button>
+    </div>
+    <!-- 画面左下端：進軍中部隊リスト -->
+    <div id="activeArmyPanel" style="position:fixed; bottom:20px; left:20px; z-index:2000; display:flex; flex-direction:column; gap:8px; max-height:200px; overflow-y:auto; pointer-events:none;">
+        <!-- JSで動的に軍隊カードが追加されます -->
+    </div>
+    <!-- サイドパネル内のアクションエリア（攻撃UI用） -->
+    <!-- ※既存の sideInfoPanel 内の action-section を以下に差し替え -->
+    <div class="action-section" id="panelActionArea">
+        <!-- JavaScriptで動的にボタンやスライダーを切り替えます -->
+    </div>
     <div id="map"></div>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -123,5 +307,47 @@
             </button>
         </div>
     </div>
+    <!-- サイド情報パネル -->
+<div id="sideInfoPanel" class="side-panel">
+    <div class="panel-header">
+        <div class="flag-placeholder">[ 国旗 ]</div>
+        <div class="header-text">
+            <h3 id="panelCountryName">所有国: -</h3>
+            <span id="panelRelation" class="relation-badge">同盟 / 敵対</span>
+        </div>
+        <button class="close-btn" onclick="closeSidePanel()">×</button>
+    </div>
+    
+    <div class="panel-body">
+        <div class="info-group">
+            <label>行政区画名</label>
+            <p id="panelAreaName">-</p>
+        </div>
+
+        <div class="info-group">
+            <label>都市・防衛耐久値 (HP)</label>
+            <div class="hp-bar-container">
+                <div id="panelHpBar" class="hp-bar-fill" style="width: 100%;"></div>
+            </div>
+            <p id="panelHpText" class="hp-text">100 / 100</p>
+        </div>
+
+        <div class="info-group">
+            <label>都市タイプ</label>
+            <p id="panelCityType">都市なし（進軍可能）</p>
+        </div>
+
+        <hr>
+
+        <div class="action-section">
+            <label>都市の再構築</label>
+            <div class="rebuild-buttons">
+                <button onclick="rebuildSelectedCity('military')">⚔️ 軍事都市</button>
+                <button onclick="rebuildSelectedCity('industrial')">🏭 工業都市</button>
+                <button onclick="rebuildSelectedCity('civilian')">🏙️ 民需都市</button>
+            </div>
+        </div>
+    </div>
+</div>
 </body>
 </html>
