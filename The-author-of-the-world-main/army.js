@@ -1,66 +1,96 @@
+// 全軍隊データを管理する配列
 let armies = [];
 
-// 1. 軍隊を生み出す関数
-function createArmy(lat, lng, owner, soldiers) {
-    // マーカーを作って地図に追加
-    const marker = L.marker([lat, lng]).addTo(map);
-    marker.bindPopup(`<b>${owner}の軍</b><br>兵力: ${soldiers}`);
+// 軍隊 ID を自動採番するためのカウンター
+let nextArmyId = 1;
 
-    // ★データの中に「marker」そのものも一緒に保存するのがコツ！
+/**
+ * 指定した座標（都市など）に軍隊を生成してマップに表示する関数
+ * @param {number} lat - 緯度
+ * @param {number} lng - 経度
+ * @param {string} ownerTag - 所有国のタグ (例: "JPN", "RUS")
+ * @param {number} manpower - 兵力 (例: 1000)
+ */
+function createArmy(lat, lng, ownerTag, manpower = 1000) {
+    // 国ごとのカラーを取得（設定がなければ黒）
+    const country = countriesData[ownerTag];
+    const armyColor = country ? country.color : "black";
+    const countryName = country ? country.name : ownerTag;
+
+    const armyId = `army_${nextArmyId++}`;
+
+    // Leafletの DivIcon を使って、テキスト入りの丸型アイコンを作成
+    const armyIcon = L.divIcon({
+        className: 'custom-army-icon',
+        html: `
+            <div class="army-marker" style="background-color: ${armyColor};">
+                <span class="army-symbol">⚔️</span>
+            </div>
+        `,
+        iconSize: [28, 28],
+        iconAnchor: [14, 14] // 中心を座標に合わせる
+    });
+
+    // マップ上にマーカーを配置
+    const marker = L.marker([lat, lng], { icon: armyIcon }).addTo(map);
+
+    // ポップアップの設定
+    marker.bindPopup(`
+        <div style="text-align: center;">
+            <b>${countryName} 師団 (${armyId})</b><br>
+            <span>兵力: ${manpower.toLocaleString()} 人</span>
+        </div>
+    `);
+
+    // 軍隊データオブジェクト
     const newArmy = {
-        owner: owner,
-        soldiers: soldiers,
+        id: armyId,
+        owner: ownerTag,
         lat: lat,
         lng: lng,
-        marker: marker // これを入れておく
+        manpower: manpower,
+        marker: marker
     };
-    
+
     armies.push(newArmy);
-    return newArmy; // 作った軍隊のデータを返す
+    console.log(`[軍隊配備] ${countryName} (${ownerTag}) の部隊が生成されました。 ID: ${armyId}`);
+
+    return newArmy;
 }
+setInterval(() => {
+    if (!countriesData || Object.keys(countriesData).length === 0) return;
 
-// 2. 軍隊を移動させる関数
-function moveArmy(army, targetLat, targetLng) {
-    // 内部のデータ（緯度経度）を更新
-    army.lat = targetLat;
-    army.lng = targetLng;
+    Object.entries(countriesData).forEach(([tag, country]) => {
+        if (surrenderedCountries.includes(tag)) return;
 
-    // ★【重要】地図上のマーカーの位置も、新しい座標へワープ（セット）させる！
-    if (army.marker) {
-        army.marker.setLatLng([targetLat, targetLng]);
-        // ポップアップを開き直して最新の兵力を表示
-        army.marker.setPopupContent(`<b>${army.owner}の軍</b><br>兵力: ${army.soldiers}`);
-    }
+        // ★ 変更点：所有している都市のうち「軍事拠点」だけを抽出！
+        const myBases = citys.filter(c => c.owner === tag && c.isMilitaryBase);
+        if (myBases.length === 0) return; // 軍事拠点が全滅していたら兵士は作れない
 
-    console.log("移動完了");
-}
+        // 人的資源の蓄積（軍事拠点の数に応じる）
+        if (!country.manpower) country.manpower = 0;
+        country.manpower += myBases.length * 30; 
 
-// 3. 軍隊が攻撃する関数
-function attackArmy(attacker, defender) {
-    // 攻撃側の兵力の10%を、防御側の兵力から引く
-    defender.soldiers -= attacker.soldiers * 0.1;
-    
-    // 小数点が出ると汚いので、キレイな整数に丸める
-    defender.soldiers = Math.max(0, Math.round(defender.soldiers));
+        if (!country.trainingProgress) country.trainingProgress = 0;
+        country.trainingProgress += TRAINING_SPEED;
 
-    // 防御側のポップアップ表示を最新の兵力に更新
-    if (defender.marker) {
-        defender.marker.setPopupContent(`<b>${defender.owner}の軍</b><br>兵力: ${defender.soldiers}`);
-    }
+        // 人的資源・訓練度が溜まったら軍事拠点からランダムで出撃！
+        if (country.manpower >= ARMY_COST_MANPOWER && country.trainingProgress >= 100) {
+            country.manpower -= ARMY_COST_MANPOWER;
+            country.trainingProgress = 0; 
 
-    if (defender.soldiers <= 0) {
-        console.log("勝利！敵軍を殲滅しました。");
-        
-        // ★敵が全滅したら、地図からマーカーを消す
-        if (defender.marker) {
-            map.removeLayer(defender.marker);
+            // 軍事拠点の中からランダムでスポーン場所を選択
+            const spawnBase = myBases[Math.floor(Math.random() * myBases.length)];
+
+            if (typeof createArmy === 'function') {
+                createArmy(
+                    spawnBase.lat, 
+                    spawnBase.lng, 
+                    tag, 
+                    ARMY_COST_MANPOWER
+                );
+                console.log(`【配備報告】${country.name} (${tag}) が 軍事拠点 [${spawnBase.name}] に師団を配置！`);
+            }
         }
-        
-        // armiesリストからも消去する
-        armies = armies.filter(a => a !== defender);
-
-        return true; // 勝利
-    }
-
-    return false; // 戦闘継続
-}
+    });
+}, 1000);
