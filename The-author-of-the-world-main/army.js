@@ -69,7 +69,7 @@ setInterval(() => {
 
         // 人的資源の蓄積（軍事拠点の数に応じる）
         if (!country.manpower) country.manpower = 0;
-        country.manpower += myBases.length * 30; 
+        country.manpower += myBases.reduce((sum, c) => sum + Math.max(1, getCityCount(c, 'military')), 0) * GAME_CONFIG.army.manpowerPerBase; 
 
         if (!country.trainingProgress) country.trainingProgress = 0;
         country.trainingProgress += TRAINING_SPEED;

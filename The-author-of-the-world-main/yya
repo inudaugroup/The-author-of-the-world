@@ -323,12 +323,6 @@
         "capital": { "name": "Unknown", "lat": 0.0, "lng": 0.0 },
         "map": "maps/czechia.json"
     },
-    "DEU": {
-        "name": "Germany",
-        "color": "#cccccc",
-        "capital": { "name": "Unknown", "lat": 0.0, "lng": 0.0 },
-        "map": "maps/germany.json"
-    },
     "DJI": {
         "name": "Djibouti",
         "color": "#cccccc",
@@ -1265,12 +1259,6 @@
         "color": "#cccccc",
         "capital": { "name": "Unknown", "lat": 0.0, "lng": 0.0 },
         "map": "maps/uruguay.json"
-    },
-    "USA": {
-        "name": "United States of America",
-        "color": "#cccccc",
-        "capital": { "name": "Unknown", "lat": 0.0, "lng": 0.0 },
-        "map": "maps/united_states_of_america.json"
     },
     "UZB": {
         "name": "Uzbekistan",
