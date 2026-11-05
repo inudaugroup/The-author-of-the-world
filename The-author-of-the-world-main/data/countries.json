@@ -1,4 +1,542 @@
 {
+    "AFG": {
+        "name": "Afghanistan",
+        "color": "#cca366",
+        "capital": {
+            "name": "カブール",
+            "lat": 34.5553,
+            "lng": 69.2075
+        },
+        "map": "maps/afghanistan.json",
+        "cityCount": 5,
+        "neighbor": [
+            "CHN",
+            "IRN",
+            "TJK",
+            "TKM"
+        ]
+    },
+    "AND": {
+        "name": "Andorra",
+        "color": "#1b4d8f",
+        "capital": {
+            "name": "アンドラ・ラ・ベリャ",
+            "lat": 42.5063,
+            "lng": 1.5218
+        },
+        "map": "maps/andorra.json",
+        "neighbor": [
+            "FRA"
+        ]
+    },
+    "AUS": {
+        "name": "Australia",
+        "color": "#cccccc",
+        "capital": {
+            "name": "キャンベラ",
+            "lat": -35.2809,
+            "lng": 149.13
+        },
+        "map": "maps/australia.json",
+        "neighbor": []
+    },
+    "AUT": {
+        "name": "Austria",
+        "color": "#d03a3a",
+        "capital": {
+            "name": "ウィーン",
+            "lat": 48.2082,
+            "lng": 16.3738
+        },
+        "map": "maps/austria.json",
+        "neighbor": [
+            "DEU",
+            "ITA",
+            "SVN"
+        ]
+    },
+    "BEL": {
+        "name": "Belgium",
+        "color": "#e0b030",
+        "capital": {
+            "name": "ブリュッセル",
+            "lat": 50.8503,
+            "lng": 4.3517
+        },
+        "map": "maps/bergium.json",
+        "neighbor": [
+            "DEU",
+            "FRA"
+        ]
+    },
+    "CAN": {
+        "name": "Canada",
+        "color": "#cccccc",
+        "capital": {
+            "name": "オタワ",
+            "lat": 45.4215,
+            "lng": -75.6972
+        },
+        "map": "maps/canada.json.json",
+        "neighbor": [
+            "USA"
+        ]
+    },
+    "CHN": {
+        "name": "中華人民共和国",
+        "color": "#b30000",
+        "capital": {
+            "name": "北京市",
+            "lat": 39.9042,
+            "lng": 116.4074
+        },
+        "map": "maps/china.json",
+        "cities": [
+            {
+                "name": "上海市",
+                "lat": 31.2304,
+                "lng": 121.4737
+            },
+            {
+                "name": "南京市",
+                "lat": 32.0603,
+                "lng": 118.7969
+            },
+            {
+                "name": "西安市",
+                "lat": 34.3416,
+                "lng": 108.9398
+            },
+            {
+                "name": "ラサ",
+                "lat": 29.65,
+                "lng": 91.1
+            },
+            {
+                "name": "香港",
+                "lat": 22.3193,
+                "lng": 114.1694
+            },
+            {
+                "name": "雲南",
+                "lat": 25.0389,
+                "lng": 102.7183
+            }
+        ],
+        "backupcities": [
+            {
+                "name": "上海市",
+                "lat": 31.2304,
+                "lng": 121.4737
+            },
+            {
+                "name": "南京市",
+                "lat": 32.0603,
+                "lng": 118.7969
+            },
+            {
+                "name": "重庆市",
+                "lat": 29.563,
+                "lng": 106.5516
+            },
+            {
+                "name": "天津市",
+                "lat": 39.0842,
+                "lng": 117.2
+            }
+        ],
+        "neighbor": [
+            "AFG",
+            "DPRK",
+            "IND",
+            "KAZ",
+            "KGZ",
+            "LAO",
+            "RUS",
+            "TJK",
+            "VNM"
+        ]
+    },
+    "DEU": {
+        "name": "Germany",
+        "color": "#cccccc",
+        "capital": {
+            "name": "ベルリン",
+            "lat": 52.52,
+            "lng": 13.405
+        },
+        "map": "maps/germany.json",
+        "neighbor": [
+            "AUT",
+            "BEL",
+            "FRA"
+        ]
+    },
+    "DPRK": {
+        "name": "朝鮮民主主義人民共和国",
+        "color": "#ff0000",
+        "capital": {
+            "name": "平壌",
+            "lat": 39.0392,
+            "lng": 125.7625
+        },
+        "map": "maps/korea(n).json",
+        "neighbor": [
+            "CHN",
+            "KOR",
+            "RUS"
+        ]
+    },
+    "EST": {
+        "name": "Estonia",
+        "color": "#3a7dcf",
+        "capital": {
+            "name": "タリン",
+            "lat": 59.437,
+            "lng": 24.7536
+        },
+        "map": "maps/estonia.json",
+        "cityCount": 3,
+        "neighbor": [
+            "RUS"
+        ]
+    },
+    "FRA": {
+        "name": "France",
+        "color": "#cccccc",
+        "capital": {
+            "name": "パリ",
+            "lat": 48.8566,
+            "lng": 2.3522
+        },
+        "map": "maps/france.json",
+        "neighbor": [
+            "AND",
+            "BEL",
+            "DEU",
+            "ITA"
+        ]
+    },
+    "GBR": {
+        "name": "United Kingdom",
+        "color": "#203277",
+        "capital": {
+            "name": "ロンドン",
+            "lat": 51.5074,
+            "lng": -0.1278
+        },
+        "map": "maps/UK.json",
+        "neighbor": [
+            "IRL"
+        ]
+    },
+    "IND": {
+        "name": "India",
+        "color": "#308fbf",
+        "capital": {
+            "name": "ニューデリー",
+            "lat": 28.6139,
+            "lng": 77.209
+        },
+        "map": "maps/india.json",
+        "cityCount": 7,
+        "neighbor": [
+            "CHN"
+        ]
+    },
+    "IRL": {
+        "name": "Ireland",
+        "color": "#22aa44",
+        "capital": {
+            "name": "ダブリン",
+            "lat": 53.3498,
+            "lng": -6.2603
+        },
+        "map": "maps/ireland.json",
+        "cityCount": 3,
+        "neighbor": [
+            "GBR"
+        ]
+    },
+    "IRN": {
+        "name": "Iran, Islamic Republic of",
+        "color": "#239f40",
+        "capital": {
+            "name": "テヘラン",
+            "lat": 35.6892,
+            "lng": 51.389
+        },
+        "map": "maps/iran.json",
+        "neighbor": [
+            "AFG",
+            "IRQ",
+            "TKM"
+        ]
+    },
+    "IRQ": {
+        "name": "Iraq",
+        "color": "#7a3b2e",
+        "capital": {
+            "name": "バグダッド",
+            "lat": 33.3152,
+            "lng": 44.3661
+        },
+        "map": "maps/iraq.json",
+        "neighbor": [
+            "IRN",
+            "SAU"
+        ]
+    },
+    "ITA": {
+        "name": "Italy",
+        "color": "#2e7d32",
+        "capital": {
+            "name": "ローマ",
+            "lat": 41.9028,
+            "lng": 12.4964
+        },
+        "map": "maps/italy.json",
+        "cities": [
+            {
+                "name": "シチリア",
+                "lat": 38.1157,
+                "lng": 13.3615
+            },
+            {
+                "name": "ナポリ",
+                "lat": 40.8518,
+                "lng": 14.2681
+            }
+        ],
+        "neighbor": [
+            "AUT",
+            "FRA",
+            "SVN"
+        ]
+    },
+    "JPN": {
+        "name": "日本国",
+        "color": "pink",
+        "capital": {
+            "name": "東京都",
+            "lat": 35.6895,
+            "lng": 139.6917
+        },
+        "map": "maps/japan.json",
+        "cities": [
+            {
+                "name": "北海道",
+                "lat": 43.0621,
+                "lng": 141.3544
+            },
+            {
+                "name": "名古屋",
+                "lat": 35.1815,
+                "lng": 136.9066
+            },
+            {
+                "name": "大阪",
+                "lat": 34.6937,
+                "lng": 135.5023
+            },
+            {
+                "name": "福岡",
+                "lat": 33.5904,
+                "lng": 130.4017
+            },
+            {
+                "name": "那覇",
+                "lat": 26.2124,
+                "lng": 127.6809
+            }
+        ],
+        "neighbor": []
+    },
+    "KAZ": {
+        "name": "Kazakhstan",
+        "color": "#1ca9c9",
+        "capital": {
+            "name": "アスタナ",
+            "lat": 51.1605,
+            "lng": 71.4704
+        },
+        "map": "maps/kazakhstan.json",
+        "cityCount": 5,
+        "neighbor": [
+            "CHN",
+            "KGZ",
+            "RUS",
+            "TKM"
+        ]
+    },
+    "KGZ": {
+        "name": "Kyrgyzstan",
+        "color": "#c0392b",
+        "capital": {
+            "name": "ビシュケク",
+            "lat": 42.8746,
+            "lng": 74.5698
+        },
+        "map": "maps/kyrgystan.json",
+        "neighbor": [
+            "CHN",
+            "KAZ",
+            "TJK"
+        ]
+    },
+    "KHM": {
+        "name": "Cambodia",
+        "color": "#174c6e",
+        "capital": {
+            "name": "プノンペン",
+            "lat": 11.5564,
+            "lng": 104.9282
+        },
+        "map": "maps/cambodia.json",
+        "neighbor": [
+            "LAO",
+            "THA",
+            "VNM"
+        ]
+    },
+    "KOR": {
+        "name": "大韓民国",
+        "color": "#6bb6ff",
+        "capital": {
+            "name": "ソウル",
+            "lat": 37.5665,
+            "lng": 126.978
+        },
+        "map": "maps/korea(s).json",
+        "cities": [
+            {
+                "name": "釜山",
+                "lat": 35.1796,
+                "lng": 129.0756
+            },
+            {
+                "name": "済州",
+                "lat": 33.4996,
+                "lng": 126.5312
+            }
+        ],
+        "neighbor": [
+            "DPRK"
+        ]
+    },
+    "LAO": {
+        "name": "Lao People's Democratic Republic",
+        "color": "#8b1a1a",
+        "capital": {
+            "name": "ビエンチャン",
+            "lat": 17.9757,
+            "lng": 102.6331
+        },
+        "map": "maps/laos.json",
+        "neighbor": [
+            "CHN",
+            "KHM",
+            "THA",
+            "VNM"
+        ]
+    },
+    "MLT": {
+        "name": "Malta",
+        "color": "#b01f1f",
+        "capital": {
+            "name": "バレッタ",
+            "lat": 35.8989,
+            "lng": 14.5146
+        },
+        "map": "maps/malta.json",
+        "neighbor": []
+    },
+    "MNE": {
+        "name": "Montenegro",
+        "color": "#8b7500",
+        "capital": {
+            "name": "ポドゴリツァ",
+            "lat": 42.4304,
+            "lng": 19.2594
+        },
+        "map": "maps/montenegro.json",
+        "neighbor": []
+    },
+    "NOR": {
+        "name": "Norway",
+        "color": "#632727",
+        "capital": {
+            "name": "オスロ",
+            "lat": 59.9139,
+            "lng": 10.7522
+        },
+        "map": "maps/norway.json",
+        "neighbor": [
+            "RUS"
+        ]
+    },
+    "RUS": {
+        "name": "ロシア連邦",
+        "color": "#4d7336",
+        "capital": {
+            "name": "モスクワ",
+            "lat": 55.7558,
+            "lng": 37.6173
+        },
+        "map": "maps/russia.json",
+        "cities": [
+            {
+                "name": "サンクトペテルブルク",
+                "lat": 59.9343,
+                "lng": 30.3351
+            },
+            {
+                "name": "スターリングラード",
+                "lat": 48.708,
+                "lng": 44.5133
+            },
+            {
+                "name": "オムスク",
+                "lat": 54.9885,
+                "lng": 73.3242
+            },
+            {
+                "name": "ウラジオストク",
+                "lat": 43.1155,
+                "lng": 131.8855
+            },
+            {
+                "name": "ハバロフスク",
+                "lat": 48.4802,
+                "lng": 135.0719
+            },
+            {
+                "name": "ノヴォシビルスク",
+                "lat": 55.0084,
+                "lng": 82.9357
+            }
+        ],
+        "neighbor": [
+            "CHN",
+            "DPRK",
+            "EST",
+            "KAZ",
+            "NOR"
+        ]
+    },
+    "SAU": {
+        "name": "Saudi Arabia",
+        "color": "#0b6b3a",
+        "capital": {
+            "name": "リヤド",
+            "lat": 24.7136,
+            "lng": 46.6753
+        },
+        "map": "maps/saudiabrabia.json",
+        "neighbor": [
+            "IRQ"
+        ]
+    },
     "SNL": {
         "name": "スネイリ民主主義共和国",
         "color": "blue",
@@ -14,189 +552,8 @@
                 "lat": 49.3769,
                 "lng": 144.0072
             }
-        ]
-    },
-    "KOR": {
-        "name": "大韓民国",
-        "color": "#6bb6ff",
-        "capital": {
-            "name": "ソウル",
-            "lat": 37.5665,
-            "lng": 126.9780
-        },
-        "map": "maps/korea(s).json"
-    },
-    "RUS": {
-        "name": "ロシア連邦",
-        "color": "#4d7336",
-        "capital": {
-            "name": "モスクワ",
-            "lat": 55.7558,
-            "lng": 37.6173
-        },
-        "map": "maps/russia.json"
-    },
-    "JPN": {
-        "name": "日本国",
-        "color": "pink",
-        "capital": {
-            "name": "東京都",
-            "lat": 35.6895,
-            "lng": 139.6917
-        },
-        "map": "maps/japan.json"
-    },
-    "DPRK": {
-        "name": "朝鮮民主主義人民共和国",
-        "color": "#ff0000",
-        "capital": {
-            "name": "平壌",
-            "lat": 39.0392,
-            "lng": 125.7625
-        },
-        "map": "maps/korea(n).json"
-    },
-    "KAZ": {
-        "name": "Kazakhstan",
-        "color": "#1ca9c9",
-        "capital": {
-            "name": "アスタナ",
-            "lat": 51.1605,
-            "lng": 71.4704
-        },
-        "map": "maps/kazakhstan.json"
-    },
-    "ITA": {
-        "name": "Italy",
-        "color": "#2e7d32",
-        "capital": {
-            "name": "ローマ",
-            "lat": 41.9028,
-            "lng": 12.4964
-        },
-        "map": "maps/italy.json"
-    },
-    "AFG": {
-        "name": "Afghanistan",
-        "color": "#cca366",
-        "capital": {
-            "name": "カブール",
-            "lat": 34.5553,
-            "lng": 69.2075
-        },
-        "map": "maps/afghanistan.json"
-    },
-    "AND": {
-        "name": "Andorra",
-        "color": "#1b4d8f",
-        "capital": {
-            "name": "アンドラ・ラ・ベリャ",
-            "lat": 42.5063,
-            "lng": 1.5218
-        },
-        "map": "maps/andorra.json"
-    },
-    "CHN": {
-        "name": "中華人民共和国",
-        "color": "#b30000",
-        "capital": {
-            "name": "北京市",
-            "lat": 39.9042,
-            "lng": 116.4074
-        },
-        "map": "maps/china.json",
-        "backupcities": [
-            {
-                "name": "上海市",
-                "lat": 31.2304,
-                "lng": 121.4737
-            },
-            {
-                "name": "南京市",
-                "lat": 32.0603,
-                "lng": 118.7969
-            },
-            {
-                "name": "重庆市",
-                "lat": 29.5630,
-                "lng": 106.5516
-            },
-            {
-                "name": "天津市",
-                "lat": 39.0842,
-                "lng": 117.2000
-            }
-        ]
-    },
-    "EST": {
-        "name": "Estonia",
-        "color": "#3a7dcf",
-        "capital": {
-            "name": "タリン",
-            "lat": 59.4370,
-            "lng": 24.7536
-        },
-        "map": "maps/estonia.json"
-    },
-    "IND": {
-        "name": "India",
-        "color": "#308fbf",
-        "capital": {
-            "name": "ニューデリー",
-            "lat": 28.6139,
-            "lng": 77.2090
-        },
-        "map": "maps/india.json"
-    },
-    "IRL": {
-        "name": "Ireland",
-        "color": "#22aa44",
-        "capital": {
-            "name": "ダブリン",
-            "lat": 53.3498,
-            "lng": -6.2603
-        },
-        "map": "maps/ireland.json"
-    },
-    "LAO": {
-        "name": "Lao People's Democratic Republic",
-        "color": "#8b1a1a",
-        "capital": {
-            "name": "ビエンチャン",
-            "lat": 17.9757,
-            "lng": 102.6331
-        },
-        "map": "maps/laos.json"
-    },
-    "MLT": {
-        "name": "Malta",
-        "color": "#b01f1f",
-        "capital": {
-            "name": "バレッタ",
-            "lat": 35.8989,
-            "lng": 14.5146
-        },
-        "map": "maps/malta.json"
-    },
-    "MNE": {
-        "name": "Montenegro",
-        "color": "#8b7500",
-        "capital": {
-            "name": "ポドゴリツァ",
-            "lat": 42.4304,
-            "lng": 19.2594
-        },
-        "map": "maps/montenegro.json"
-    },
-    "NOR": {
-        "name": "Norway",
-        "color": "#632727",
-        "capital": {
-            "name": "オスロ",
-            "lat": 59.9139,
-            "lng": 10.7522
-        },
-        "map": "maps/norway.json"
+        ],
+        "neighbor": []
     },
     "SVN": {
         "name": "Slovenia",
@@ -206,16 +563,104 @@
             "lat": 46.0569,
             "lng": 14.5058
         },
-        "map": "maps/slovenia.json"
+        "map": "maps/slovenia.json",
+        "neighbor": [
+            "AUT",
+            "ITA"
+        ]
+    },
+    "SWZ": {
+        "name": "Eswatini",
+        "color": "#3b5ba5",
+        "capital": {
+            "name": "ムババーネ",
+            "lat": -26.3054,
+            "lng": 31.1367
+        },
+        "map": "maps/eswatini.json",
+        "neighbor": []
+    },
+    "THA": {
+        "name": "Thailand",
+        "color": "#e0c034",
+        "capital": {
+            "name": "バンコク",
+            "lat": 13.7563,
+            "lng": 100.5018
+        },
+        "map": "maps/thailand.json",
+        "neighbor": [
+            "KHM",
+            "LAO"
+        ]
+    },
+    "TJK": {
+        "name": "Tajikistan",
+        "color": "#a83232",
+        "capital": {
+            "name": "ドゥシャンベ",
+            "lat": 38.5598,
+            "lng": 68.787
+        },
+        "map": "maps/tajikistan.json",
+        "neighbor": [
+            "AFG",
+            "CHN",
+            "KGZ"
+        ]
+    },
+    "TKM": {
+        "name": "Turkmenistan",
+        "color": "#2d8f5a",
+        "capital": {
+            "name": "アシガバート",
+            "lat": 37.9601,
+            "lng": 58.3261
+        },
+        "map": "maps/turkmenistan.json",
+        "neighbor": [
+            "AFG",
+            "IRN",
+            "KAZ"
+        ]
     },
     "TZA": {
         "name": "Tanzania, United Republic of",
         "color": "#1f7d43",
         "capital": {
             "name": "ドドマ",
-            "lat": -6.1630,
+            "lat": -6.163,
             "lng": 35.7516
         },
-        "map": "maps/tanzania.json"
+        "map": "maps/tanzania.json",
+        "neighbor": []
+    },
+    "USA": {
+        "name": "United States of America",
+        "color": "#cccccc",
+        "capital": {
+            "name": "ワシントンD.C.",
+            "lat": 38.9072,
+            "lng": -77.0369
+        },
+        "map": "maps/usa.json",
+        "neighbor": [
+            "CAN"
+        ]
+    },
+    "VNM": {
+        "name": "Viet Nam",
+        "color": "#94131a",
+        "capital": {
+            "name": "ハノイ",
+            "lat": 21.0285,
+            "lng": 105.8542
+        },
+        "map": "maps/vietnam.json",
+        "neighbor": [
+            "CHN",
+            "KHM",
+            "LAO"
+        ]
     }
 }
