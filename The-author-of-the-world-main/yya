@@ -83,12 +83,6 @@
         "capital": { "name": "Unknown", "lat": 0.0, "lng": 0.0 },
         "map": "maps/antigua_and_barbuda.json"
     },
-    "AUS": {
-        "name": "Australia",
-        "color": "#cccccc",
-        "capital": { "name": "Unknown", "lat": 0.0, "lng": 0.0 },
-        "map": "maps/australia.json"
-    },
     "AUT": {
         "name": "Austria",
         "color": "#cccccc",
@@ -220,12 +214,6 @@
         "color": "#cccccc",
         "capital": { "name": "Unknown", "lat": 0.0, "lng": 0.0 },
         "map": "maps/central_african_republic.json"
-    },
-    "CAN": {
-        "name": "Canada",
-        "color": "#cccccc",
-        "capital": { "name": "Unknown", "lat": 0.0, "lng": 0.0 },
-        "map": "maps/canada.json"
     },
     "CHE": {
         "name": "Switzerland",

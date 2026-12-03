@@ -4,8 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Author of the World</title>
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <link rel="stylesheet" href="style.css">
+    <style>
+        /* 地図を画面いっぱいに合わせる（body を flex にして #map が残り全部を使う） */
+        html, body { height: 100%; margin: 0; }
+        body { display: flex; flex-direction: column; }
+        #map { position: relative; inset: auto; flex: 1 1 auto; min-height: 0; width: 100%; height: auto; }
+    </style>
     <style>
         .attack-notice-bar {
             display: none;
@@ -110,11 +115,46 @@
     </div>
 
     <!-- スクリプトの読み込み -->
-    <script src="debuglog.js"></script>
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="https://unpkg.com/@turf/turf@6/turf.min.js"></script>
-    <script src="config.js"></script>
-    <script src="army.js"></script>
-    <script src="game.js"></script>
+    <script src="js/debuglog.js"></script>
+    <script src="js/cmap.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/gameclock.js"></script>
+    <script src="js/ui-popup.js"></script>
+    <script src="js/army.js"></script>
+    <script src="js/game-state.js"></script>
+    <script src="js/country-select.js"></script>
+    <script src="js/map-init.js"></script>
+    <script src="js/reset.js"></script>
+    <script src="js/load-progress.js"></script>
+    <script src="js/adjacency.js"></script>
+    <script src="js/territory.js"></script>
+    <script src="js/economy.js"></script>
+    <script src="js/city-model.js"></script>
+    <script src="js/city-setup.js"></script>
+    <script src="js/side-panel.js"></script>
+    <script src="js/attack-ui.js"></script>
+    <script src="js/attack-order.js"></script>
+    <script src="js/attack-plan.js"></script>
+    <script src="js/coast.js"></script>
+    <script src="js/units.js"></script>
+    <script src="js/tech.js"></script>
+    <script src="js/money.js"></script>
+    <script src="js/production.js"></script>
+    <script src="js/market.js"></script>
+    <script src="js/diplomacy.js"></script>
+    <script src="js/ultimatum.js"></script>
+    <script src="js/garrison.js"></script>
+    <script src="js/frontline.js"></script>
+    <script src="js/cpu.js"></script>
+    <script src="js/cpu-war.js"></script>
+    <script src="js/cpu-diplomacy.js"></script>
+    <script src="js/advance.js"></script>
+    <script src="js/battle.js"></script>
+    <script src="js/cheat.js"></script>
+    <script src="js/city-label.js"></script>
+    <script src="js/diplomacy-ui.js"></script>
+    <script src="js/pause-menu.js"></script>
+    <script src="js/ui-scale.js"></script>
+    <script src="js/main.js"></script>
 </body>
 </html>
