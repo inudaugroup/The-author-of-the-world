@@ -1,0 +1,17 @@
+{
+  "_comment": "ゲーム開始時の戦線。from の国の区画（地図ファイルの名前）を、owner の国の領土にして始める。ウクライナの地図は州（ADM1）単位なので、ロシアの支配が過半の州をロシア領にしている（2025年8月時点の支配率: ルハンシク99%・ドネツク75%・ザポリージャ73%・ヘルソン69%・クリミア/セヴァストポリ全域。ハルキウ4%・スムイ1%未満はウクライナ領のまま）。",
+  "overrides": [
+    {
+      "from": "UKR",
+      "owner": "RUS",
+      "districts": [
+        "Autonomous Republic of Crimea",
+        "Sevastopol",
+        "Luhansk Oblast",
+        "Donetsk Oblast",
+        "Zaporizhia Oblast",
+        "Kherson Oblast"
+      ]
+    }
+  ]
+}

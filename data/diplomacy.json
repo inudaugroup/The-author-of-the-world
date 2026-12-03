@@ -1,0 +1,44 @@
+{
+  "_comment": "初期の国と国の関係。state: war(戦争) / tension(緊張)。frozen:true の戦争は、プレイヤーが関係国に手を出すまで戦線が動かない。noAiWar:true は CPU が自分から宣戦布告しない。alliances は同盟（basing:true で同盟国軍が駐屯できる）。存在しない国タグは無視されます。 alliances の type: partner(パートナーシップ協定) / defense(防衛同盟) / full(攻守同盟)。",
+  "relations": [
+    {
+      "a": "RUS",
+      "b": "UKR",
+      "state": "war",
+      "frozen": true
+    },
+    {
+      "a": "ISR",
+      "b": "PSE",
+      "state": "war"
+    },
+    {
+      "a": "KOR",
+      "b": "DPRK",
+      "state": "tension",
+      "noAiWar": true
+    },
+    {
+      "a": "USA",
+      "b": "IRN",
+      "state": "tension"
+    },
+    {
+      "a": "ISR",
+      "b": "IRN",
+      "state": "tension"
+    },
+    {
+      "a": "IND",
+      "b": "PAK",
+      "state": "tension"
+    }
+  ],
+  "alliances": [
+    {
+      "a": "JPN",
+      "b": "USA",
+      "type": "defense"
+    }
+  ]
+}
