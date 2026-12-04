@@ -4,6 +4,5 @@ _________________________________________
 <h3><strong>Country</strong>国を選び</br></h3>
   自分<div style="colour: red;"><strong>指導する国</strong></div>を選択<br>
 <h3><strong  >Strategy</strong>戦略を立て</br></h3>
-
 国を使って<div style="colour: blue;"><strong>戦争に勝つ戦略</strong></div>を立てて遂行せよ！
 
